@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The channel logos are looked up by name (logo_ + logoKey) and no code names them: without this
+     the release build's resource shrinker drops them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/logo_*,@drawable/ch_*" />

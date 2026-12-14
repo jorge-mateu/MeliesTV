@@ -1,0 +1,9 @@
+<!-- The README's copy of app/src/main/res/drawable/ic_launcher.xml: change both together. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <clipPath id="t"><path d="M24,0h60a24,24 0,0 1,24 24v60a24,24 0,0 1,-24 24h-60a24,24 0,0 1,-24 -24v-60a24,24 0,0 1,24 -24z"/></clipPath>
+  <g clip-path="url(#t)">
+  <path fill="#111629" d="M24,0h60a24,24 0,0 1,24 24v60a24,24 0,0 1,-24 24h-60a24,24 0,0 1,-24 -24v-60a24,24 0,0 1,24 -24z"/><path fill="none" d="M48,25L33,10M60,25L75,10" stroke="#C8D2E3" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="miter"/><path fill="#F6CE71" d="M30.4,10a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0M72.4,10a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0"/><path fill="#27314A" d="M26,25h56a11,11 0,0 1,11 11v43a11,11 0,0 1,-11 11h-56a11,11 0,0 1,-11 -11v-43a11,11 0,0 1,11 -11z" stroke="#9AA7BE" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="miter"/><path fill="#0B0F1E" d="M29,31h50a8,8 0,0 1,8 8v37a8,8 0,0 1,-8 8h-50a8,8 0,0 1,-8 -8v-37a8,8 0,0 1,8 -8z"/><g transform="translate(5,0) rotate(0,0,0)"><path fill="#F3E9CF" d="M25,58a24,24 0,1 0,48 0a24,24 0,1 0,-48 0"/><path fill="none" d="M34,56q5,-4.5 10,0M38,71q9,-5 18,-1" stroke="#25242E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="miter"/><path fill="#25242E" d="M52,54a6,5.5 0,1 0,12 0a6,5.5 0,1 0,-12 0"/><g transform="translate(0,0) rotate(-28,58,54)"><path fill="#DCE3F0" d="M55,48.5h21a5.5,5.5 0,0 1,0 11h-21z"/><path fill="#D9534F" d="M62,48.5h4.2v11h-4.2z"/></g></g>
+  </g>
+  <!-- Inset hairline so a dark tile keeps its edge on GitHub's dark theme -->
+  <rect x="0.5" y="0.5" width="107" height="107" rx="23.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.14"/>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Méliès TV app icon (108x108):
+  Rabbit-ear TV framing the Méliès Moon with the space capsule lodged in its eye.
+  Few, large shapes and no line under 2.8 so it still reads at launcher sizes.
+  The README's copy is .github/icon.svg: change both together.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Rounded midnight tile -->
+    <path
+        android:fillColor="#111629"
+        android:pathData="M24,0h60a24,24 0,0 1,24 24v60a24,24 0,0 1,-24 24h-60a24,24 0,0 1,-24 -24v-60a24,24 0,0 1,24 -24z" />
+
+    <!-- Rabbit-ear V antennas -->
+    <path
+        android:pathData="M48,25L33,10M60,25L75,10"
+        android:strokeColor="#C8D2E3"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4" />
+    <path
+        android:fillColor="#F6CE71"
+        android:pathData="M30.4,10a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0M72.4,10a2.6,2.6 0,1 0,5.2 0a2.6,2.6 0,1 0,-5.2 0" />
+
+    <!-- TV cabinet -->
+    <path
+        android:fillColor="#27314A"
+        android:pathData="M26,25h56a11,11 0,0 1,11 11v43a11,11 0,0 1,-11 11h-56a11,11 0,0 1,-11 -11v-43a11,11 0,0 1,11 -11z"
+        android:strokeColor="#9AA7BE"
+        android:strokeWidth="2.8" />
+
+    <!-- Screen, centred in the cabinet -->
+    <path
+        android:fillColor="#0B0F1E"
+        android:pathData="M29,31h50a8,8 0,0 1,8 8v37a8,8 0,0 1,-8 8h-50a8,8 0,0 1,-8 -8v-37a8,8 0,0 1,8 -8z" />
+
+    <group android:translateX="5">
+        <!-- Méliès Moon -->
+        <path
+            android:fillColor="#F3E9CF"
+            android:pathData="M25,58a24,24 0,1 0,48 0a24,24 0,1 0,-48 0" />
+
+        <!-- Squinting eye and grimace -->
+        <path
+            android:pathData="M34,56q5,-4.5 10,0M38,71q9,-5 18,-1"
+            android:strokeColor="#25242E"
+            android:strokeLineCap="round"
+            android:strokeWidth="3.2" />
+
+        <!-- Impact eye -->
+        <path
+            android:fillColor="#25242E"
+            android:pathData="M52,54a6,5.5 0,1 0,12 0a6,5.5 0,1 0,-12 0" />
+
+        <!-- Capsule in the Moon's eye -->
+        <group
+            android:pivotX="58"
+            android:pivotY="54"
+            android:rotation="-28">
+            <path
+                android:fillColor="#DCE3F0"
+                android:pathData="M55,48.5h21a5.5,5.5 0,0 1,0 11h-21z" />
+            <path
+                android:fillColor="#D9534F"
+                android:pathData="M62,48.5h4.2v11h-4.2z" />
+        </group>
+    </group>
+</vector>

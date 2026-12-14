@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- C1 (cold start): no starting window and no open animation, so the system composes less
+         before Méliès's first frame, which the tuner session callback waits for. -->
+    <style name="Melies" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

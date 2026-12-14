@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged into the main manifest in the TCL build only. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- TCL keeps its guide to itself: INFO reads Spain's TDT guide from TDTChannels instead. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <queries>
+        <!-- ≡, zoom and sound keys open TCL's panels, a service of TCL's settings app. -->
+        <package android:name="com.tcl.settings" />
+        <!-- The guide button opens TCL's programme guide, part of TCL's TV app. -->
+        <package android:name="com.tcl.tv" />
+    </queries>
+</manifest>

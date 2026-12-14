@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_keys_label">Méliès: botón TV del mando</string>
+    <string name="tv_keys_description">El botón TV del mando abre Méliès TV y, en TCL, al cerrar la guía de TCL se vuelve a Méliès. Solo lee las teclas del mando y el nombre de la app en pantalla, nunca su contenido.</string>
+</resources>

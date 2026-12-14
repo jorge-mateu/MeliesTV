@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Méliès TV 16:9 Android TV banner (320x180):
+  A rabbit-ear television framing Georges Méliès' Moon (1902), with the space capsule
+  lodged in the Moon's eye. Same shapes as the launcher icon: few, large, no thin lines.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Deep midnight cinema backdrop -->
+    <path
+        android:fillColor="#111629"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Two silent-cinema stars -->
+    <path
+        android:fillColor="#F6CE71"
+        android:pathData="M64,40L65.7,44.3L70,46L65.7,47.7L64,52L62.3,47.7L58,46L62.3,44.3ZM258,116L259.6,120.4L264,122L259.6,123.6L258,128L256.4,123.6L252,122L256.4,120.4Z" />
+
+    <!-- Rabbit-ear V antennas with golden tips -->
+    <path
+        android:pathData="M149,39L122,15M165,39L192,15"
+        android:strokeColor="#C8D2E3"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.8" />
+    <path
+        android:fillColor="#F6CE71"
+        android:pathData="M119,15a3,3 0,1 0,6 0a3,3 0,1 0,-6 0M189,15a3,3 0,1 0,6 0a3,3 0,1 0,-6 0" />
+
+    <!-- Television cabinet -->
+    <path
+        android:fillColor="#27314A"
+        android:pathData="M108,40h98a16,16 0,0 1,16 16v78a16,16 0,0 1,-16 16h-98a16,16 0,0 1,-16 -16v-78a16,16 0,0 1,16 -16z"
+        android:strokeColor="#9AA7BE"
+        android:strokeWidth="3.2" />
+
+    <!-- Screen, centred in the cabinet -->
+    <path
+        android:fillColor="#0B0F1E"
+        android:pathData="M121,48h72a11,11 0,0 1,11 11v72a11,11 0,0 1,-11 11h-72a11,11 0,0 1,-11 -11v-72a11,11 0,0 1,11 -11z" />
+
+    <group android:translateX="9">
+        <!-- Méliès' Moon -->
+        <path
+            android:fillColor="#F3E9CF"
+            android:pathData="M111,96a37,37 0,1 0,74 0a37,37 0,1 0,-74 0" />
+
+        <!-- Squinting eye and grimace -->
+        <path
+            android:pathData="M125,93q7,-6 14,0M130,115q14,-7 28,-1"
+            android:strokeColor="#25242E"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="3.6" />
+
+        <!-- Impact eye -->
+        <path
+            android:fillColor="#25242E"
+            android:pathData="M154,90a8.5,7.5 0,1 0,17 0a8.5,7.5 0,1 0,-17 0" />
+
+        <!-- The capsule in the Moon's eye -->
+        <group
+            android:pivotX="163"
+            android:pivotY="90"
+            android:rotation="-28">
+            <path
+                android:fillColor="#DCE3F0"
+                android:pathData="M159,82.5h34a7.5,7.5 0,0 1,0 15h-34z" />
+            <path
+                android:fillColor="#D9534F"
+                android:pathData="M170,82.5h6v15h-6z" />
+        </group>
+    </group>
+</vector>
