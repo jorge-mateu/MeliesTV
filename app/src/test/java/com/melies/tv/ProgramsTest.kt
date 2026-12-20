@@ -39,5 +39,19 @@ class ProgramsTest {
         assertEquals("ES_TV_ALL", ratingLabel("com.android.tv/ES_TV/ES_TV_ALL"))
         assertEquals("", ratingLabel(null))
         assertEquals("", ratingLabel("garbage"))
+        assertEquals("", ratingLabel("com.android.tv/DVB"))
+    }
+
+    @Test
+    fun labelsEveryResolutionAndSoundTier() {
+        assertEquals("UHD 3840×2160", resolutionLabel(3840, 2160))
+        assertEquals("HD 1280×720", resolutionLabel(1280, 720))
+        assertEquals("", resolutionLabel(1920, 0))
+        assertEquals("", resolutionLabel(-1, 1080))
+        assertEquals("Mono", soundLabel(1))
+        assertEquals("5.1", soundLabel(6))
+        assertEquals("7.1", soundLabel(8))
+        assertEquals(0, progressPermille(start = 3_000, end = 1_000, now = 2_000)) // guide times swapped
+        assertEquals("Español", languageName("SPA", Locale.forLanguageTag("es")))
     }
 }

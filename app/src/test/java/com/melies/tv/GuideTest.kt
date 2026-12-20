@@ -40,4 +40,21 @@ class GuideTest {
         assertEquals("Infantil", genreLabel("KIDS"))
         assertEquals("OTHER", genreLabel("OTHER"))
     }
+
+    @Test
+    fun anAliasCountsOnlyWhenTheGuideListsIt() {
+        assertEquals("13", guideKeyFor("TRECE TV", setOf("13")))
+        assertNull(guideKeyFor("TRECE TV", setOf("la1")))
+        assertEquals("exact name wins over its alias", "trece", guideKeyFor("Trece", setOf("trece", "13")))
+    }
+
+    @Test
+    fun cacheSkipsLinesWithBadTimesAndGroupsByChannel() {
+        val p = Program("  Cine  ", 1, 2, "", "", "")
+        val guide = decodeGuide(sequenceOf(encodeGuideLine("la1", p), encodeGuideLine("tdp", p), "la1\tx\t2\tT\tD\tG", "la1\t1\ty\tT\tD\tG"))
+        assertEquals(setOf("la1", "tdp"), guide.keys)
+        assertEquals("Cine", guide.getValue("la1").single().title)
+        assertEquals("Infantil", genreLabel("kids"))
+        assertNull(parseXmltvTime("20261128060000")) // no zone
+    }
 }

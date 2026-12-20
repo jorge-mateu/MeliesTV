@@ -81,5 +81,36 @@ class ChannelsTest {
         assertEquals("bemadtv", logoKey("BeMad tv HD"))
         assertEquals("apunt", logoKey("À Punt"))
         assertEquals("a3", logoKey("A3 UHD"))
+        assertEquals("canalsurandalucia", logoKey("Canal Sur Andalucía"))
+        assertEquals("", logoKey("HD"))
+    }
+
+    @Test
+    fun numberKeysAndTiesBetweenEqualNumbers() {
+        assertEquals(12, numberKey("12"))
+        assertEquals(5, numberKey("5-1"))
+        assertEquals(Int.MAX_VALUE, numberKey(""))
+        assertEquals(Int.MAX_VALUE, numberKey("A1"))
+        assertEquals(listOf("5", "5-1", "5-2"), sortChannels(listOf(ch("5-2"), ch("5-1"), ch("5"))).map { it.number })
+    }
+
+    @Test
+    fun aFourthDigitAlwaysCommits() {
+        val list = listOf(ch("1234"), ch("12345"))
+        assertTrue(canExtendNumber(list, "123"))
+        assertFalse(canExtendNumber(list, "1234"))
+    }
+
+    @Test
+    fun labelsAChannelWithoutNumberByItsName() {
+        assertEquals("La 1", ch("", name = "La 1").label)
+        assertEquals("1  La 1", ch("1", name = "La 1").toString())
+    }
+
+    @Test
+    fun snapshotSurvivesABadHeaderAndBadFields() {
+        val (lastId, list) = decodeSnapshot("garbage\r\n1\tinp\tx\t5\tName\r\n2\t\t0\t6\tNoInput\n\n")
+        assertEquals(-1L, lastId)
+        assertEquals(listOf(Channel(1, "inp", "5", "Name", key = 0)), list)
     }
 }

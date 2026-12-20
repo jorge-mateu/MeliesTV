@@ -37,4 +37,16 @@ class TvKeyServiceTest {
         assertEquals("", TvKeyService.withoutPackage(null, pkg))
         assertEquals("com.melies.tvx/.S", TvKeyService.withoutPackage("com.melies.tvx/.S", pkg))
     }
+
+    @Test
+    fun guideKeysAndTheStatesThatMustNotBringMeliesBack() {
+        val s = TvKeyService
+        assertTrue(s.isTclGuideKey(4001))
+        assertTrue("KEYCODE_GUIDE", s.isTclGuideKey(172))
+        assertFalse("KEYCODE_TV", s.isTclGuideKey(170))
+        assertEquals("guide never opened", s.GUIDE_NONE, s.guideStep(s.GUIDE_NONE, "com.tcl.tv", "com.tcl.tv.TVActivity"))
+        assertEquals("Méliès back on its own", s.GUIDE_NONE, s.guideStep(s.GUIDE_SHOWN, "com.melies.tv", null))
+        assertEquals("another app while asking", s.GUIDE_NONE, s.guideStep(s.GUIDE_ASKED, "com.netflix.ninja", null))
+        assertEquals("a TCL window with no class", s.GUIDE_SHOWN, s.guideStep(s.GUIDE_SHOWN, "com.tcl.tv", null))
+    }
 }
