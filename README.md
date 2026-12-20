@@ -166,4 +166,4 @@ that has a debug-signed copy needs `adb uninstall com.melies.tv` once before the
 
 ## License
 
-[MIT](LICENSE). The channel logos are not part of this project and are not covered by it.
+[GPL-3.0](LICENSE) © 2026 Jorge Mateu. The channel logos are not part of this project and are not covered by it.

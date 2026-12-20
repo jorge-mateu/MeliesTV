@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jorge Mateu
+// SPDX-License-Identifier: GPL-3.0-only
+
 package com.melies.tv
 
 import android.util.Xml
@@ -17,6 +20,7 @@ private const val GUIDE_URL = "https://www.tdtchannels.com/epg/TV.xml.gz"
 const val GUIDE_MAX_AGE_MS = 12 * 3600_000L
 private const val GUIDE_BEFORE_MS = 3600_000L
 private const val GUIDE_AHEAD_MS = 36 * 3600_000L
+private const val GUIDE_BUDGET_NS = 120_000_000_000L // the whole download and parse: seconds on a good day
 
 // Channel names the guide spells differently, as keys logoKey gives them.
 private val ALIASES = mapOf(
@@ -83,14 +87,18 @@ fun downloadGuide(names: List<String>, out: File, now: Long): Boolean = runCatch
             val p = Xml.newPullParser()
             p.setInput(input, "UTF-8")
             val keys = HashSet<String>()
+            val keyOf = HashMap<String, String>() // a few hundred ids over tens of thousands of programmes
             var wanted: Set<String>? = null // guide keys of [names], once all channels are listed
+            val startedAt = System.nanoTime()
             while (p.next() != XmlPullParser.END_DOCUMENT) {
+                // readTimeout is per read: a feed that drips bytes, or never ends, would hold this thread for good.
+                check(System.nanoTime() - startedAt < GUIDE_BUDGET_NS)
                 if (p.eventType != XmlPullParser.START_TAG) continue
                 if (p.name == "channel") {
                     p.getAttributeValue(null, "id")?.let { keys += guideKey(it) }
                 } else if (p.name == "programme") {
                     val want = wanted ?: names.mapNotNull { guideKeyFor(it, keys) }.toSet().also { wanted = it }
-                    val key = p.getAttributeValue(null, "channel")?.let(::guideKey)?.takeIf { it in want } ?: continue
+                    val key = p.getAttributeValue(null, "channel")?.let { keyOf.getOrPut(it) { guideKey(it) } }?.takeIf { it in want } ?: continue
                     val start = parseXmltvTime(p.getAttributeValue(null, "start")) ?: continue
                     val end = parseXmltvTime(p.getAttributeValue(null, "stop")) ?: continue
                     if (end > now - GUIDE_BEFORE_MS && start < now + GUIDE_AHEAD_MS) {
@@ -102,10 +110,23 @@ fun downloadGuide(names: List<String>, out: File, now: Long): Boolean = runCatch
     } finally {
         conn.disconnect()
     }
+    saveGuide(lines, out, now)
+}.isSuccess
+
+/**
+ * Replaces the cached guide with [lines]. A download that came back empty (trouble at the feed)
+ * keeps the guide there was, which still holds hours of programmes, and only marks it fresh as of
+ * [now]: either way nothing is fetched again for [GUIDE_MAX_AGE_MS].
+ */
+internal fun saveGuide(lines: List<String>, out: File, now: Long) {
+    if (lines.isEmpty() && out.exists()) {
+        check(out.setLastModified(now))
+        return
+    }
     val tmp = File(out.path + ".tmp")
     tmp.writeText(lines.joinToString("\n"))
     check(tmp.renameTo(out))
-}.isSuccess
+}
 
 /** Reads a <programme>'s title, description and first category, leaving [p] at its end tag. */
 private fun readProgramme(p: XmlPullParser, start: Long, end: Long): Program {

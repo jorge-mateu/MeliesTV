@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jorge Mateu
+// SPDX-License-Identifier: GPL-3.0-only
+
 package com.melies.tv
 
 import org.junit.Assert.assertEquals
@@ -39,6 +42,21 @@ class GuideTest {
         assertNull(guideProgram(guide, "MEGA", 1_500))
         assertEquals("Infantil", genreLabel("KIDS"))
         assertEquals("OTHER", genreLabel("OTHER"))
+    }
+
+    @Test
+    fun anEmptyDownloadKeepsTheGuideItHadButStopsAskingAgain() {
+        val out = java.io.File.createTempFile("guide", ".tsv").apply { deleteOnExit() }
+        saveGuide(listOf("la1\t1\t2\tCine\t\t"), out, now = 5_000_000)
+        assertEquals("la1\t1\t2\tCine\t\t", out.readText())
+
+        saveGuide(emptyList(), out, now = 9_000_000) // the feed came back with nothing for these channels
+        assertEquals("still the last good guide", "la1\t1\t2\tCine\t\t", out.readText())
+        assertEquals("counts as fresh: no new download for GUIDE_MAX_AGE_MS", 9_000_000L, out.lastModified())
+
+        out.delete()
+        saveGuide(emptyList(), out, now = 9_000_000) // no guide yet: an empty one, so it is not fetched on every start
+        assertEquals("", out.readText())
     }
 
     @Test

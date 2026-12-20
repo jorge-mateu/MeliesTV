@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jorge Mateu
+// SPDX-License-Identifier: GPL-3.0-only
+
 pluginManagement {
     repositories {
         google()

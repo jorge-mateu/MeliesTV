@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jorge Mateu
+// SPDX-License-Identifier: GPL-3.0-only
+
 package com.melies.tv
 
 import android.accessibilityservice.AccessibilityService
@@ -83,7 +86,9 @@ class TvKeyService : AccessibilityService() {
             val ours = "${c.packageName}/${TvKeyService::class.java.name}"
             Settings.Secure.putString(c.contentResolver, key, others)
             Thread.sleep(1000) // written back at once, the system saw no change and left it unbound
-            Settings.Secure.putString(c.contentResolver, key, if (others.isEmpty()) ours else "$others:$ours")
+            // Read again: a service switched on or off during that second must not be undone.
+            val now = withoutPackage(Settings.Secure.getString(c.contentResolver, key), c.packageName)
+            Settings.Secure.putString(c.contentResolver, key, if (now.isEmpty()) ours else "$now:$ours")
             Settings.Secure.putInt(c.contentResolver, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
         }
 

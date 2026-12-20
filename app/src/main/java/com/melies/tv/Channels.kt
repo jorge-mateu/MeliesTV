@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jorge Mateu
+// SPDX-License-Identifier: GPL-3.0-only
+
 package com.melies.tv
 
 /** [key] is the tuner's own id for the channel (TCL keeps it in a provider flag); 0 if unknown. */
@@ -13,14 +16,18 @@ data class Channel(
     override fun toString() = label
 }
 
+// Compiled once: the guide download keys every one of its channels and programmes.
+private val ACCENTS = Regex("\\p{Mn}+")
+private val NOT_ALNUM = Regex("[^a-z0-9]")
+
 /**
  * Name of the channel's logo in res/values/channel_logos.xml ("logo_" + this).
  * "La 1 HD" -> "la1": case, accents, spaces, punctuation and an HD/UHD ending ignored.
  */
 fun logoKey(name: String): String = java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFD)
-    .replace(Regex("\\p{Mn}+"), "")
+    .replace(ACCENTS, "")
     .lowercase()
-    .replace(Regex("[^a-z0-9]"), "")
+    .replace(NOT_ALNUM, "")
     .removeSuffix("uhd").removeSuffix("hd")
 
 /** Sony stores SERVICE_TYPE_AUDIO for a radio station, TCL its own "EN_TCL_RADIO". */

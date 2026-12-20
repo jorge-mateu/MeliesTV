@@ -170,4 +170,4 @@ con esa clave. Una tele con una copia firmada con la clave de depuración necesi
 
 ## Licencia
 
-[MIT](LICENSE). Los logos de los canales no forman parte de este proyecto y la licencia no los cubre.
+[GPL-3.0](LICENSE) © 2026 Jorge Mateu. Los logos de los canales no forman parte de este proyecto y la licencia no los cubre.

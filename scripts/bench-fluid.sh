@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jorge Mateu
+# SPDX-License-Identifier: GPL-3.0-only
 # Smoothness of Méliès's own UI on either TV: channel list (open, 10 down, 10 up, close) and 4 zaps
 # (banner), from `dumpsys gfxinfo` reset just before. Méliès must already be on screen.
 # Usage: scripts/bench-fluid.sh <device> [rounds]

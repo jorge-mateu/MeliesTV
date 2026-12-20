@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jorge Mateu
+# SPDX-License-Identifier: GPL-3.0-only
 # Time Méliès TV on a Sony BRAVIA (MediaTek tuner, com.sony.dtv.tvinput.tuner) from the tuner's
 # own logcat lines. bench.sh does the same for TCL; the tuner logs differ.
 #

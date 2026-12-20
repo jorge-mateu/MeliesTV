@@ -1,3 +1,6 @@
+// Copyright (C) 2026 Jorge Mateu
+// SPDX-License-Identifier: GPL-3.0-only
+
 package com.melies.tv
 
 import android.app.Activity
@@ -130,7 +133,7 @@ class MainActivity : Activity() {
     private val sourceCheck = Runnable {
         val i = index
         val c = channels.getOrNull(i) ?: return@Runnable
-        if (!started || c.id != tunedId || signalLost || !c.inputId.startsWith("com.tcl.tvinput/")) return@Runnable
+        if (!started || c.id != tunedId || signalLost || !c.inputId.startsWith(TCL_INPUT_PREFIX)) return@Runnable
         if (tv.getTracks(TvTrackInfo.TYPE_AUDIO).isNullOrEmpty() && tv.getTracks(TvTrackInfo.TYPE_VIDEO).isNullOrEmpty()) {
             tv.tune(c.inputId, uriAt(i), tuneBundles[i])
         } else {
@@ -237,7 +240,8 @@ class MainActivity : Activity() {
             requestPermissions(arrayOf(READ_TV_LISTINGS), 0)
         }
         // The TV button's service, if a force-stop took it away; well after the first tune.
-        ui.postDelayed({ if (!isDestroyed) Thread { TvKeyService.restore(applicationContext) }.start() }, 3000)
+        // runCatching: a settings write refused on this bare thread would take the whole app down.
+        ui.postDelayed({ if (!isDestroyed) Thread { runCatching { TvKeyService.restore(applicationContext) } }.start() }, 3000)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -327,7 +331,7 @@ class MainActivity : Activity() {
         loading = true
         channelsDirty = false
         io.execute {
-            val queried = queryTunerChannels()
+            val queried = runCatching { queryTunerChannels() }.getOrNull() // the TV's input service can throw: retry later, don't crash
             val sorted = queried?.let(::sortChannels)
             val preparedUris = sorted?.let { list -> Array<Uri?>(list.size) { i -> TvContract.buildChannelUri(list[i].id) } }
             val preparedBundles = sorted?.let { list -> Array(list.size) { i -> buildTuneBundle(list[i]) } }

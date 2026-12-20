@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jorge Mateu
+# SPDX-License-Identifier: GPL-3.0-only
 # Download the channel logos Méliès shows on its banner. They are not in this repository: each logo
 # belongs to its broadcaster. Without them the app builds and works, with its own badge on every channel.
 # Usage: scripts/fetch-logos.sh      then build as usual.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jorge Mateu
+# SPDX-License-Identifier: GPL-3.0-only
 # Benchmark a Live TV app on the TCL Android TV using com.tcl.tvinput's own monotonic logcat
 # timestamps, so closed-source com.tcl.tv and com.melies.tv are measured by the exact same yardstick.
 #

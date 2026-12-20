@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jorge Mateu
+# SPDX-License-Identifier: GPL-3.0-only
 # TCL: time to picture when Méliès opens over TCL's own TV app (the remote's TV and guide buttons do
 # this). TCL's app releases its tuner session just after Méliès tunes, and that release switches
 # the tuner to "storage" (black picture); Méliès has to switch it back.

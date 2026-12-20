@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Jorge Mateu
+# SPDX-License-Identifier: GPL-3.0-only
 # Install Méliès TV on a connected Android TV. Usage: scripts/install.sh <device> [apk]
 # Without [apk], the build for that TV's brand: tcl or sony (./gradlew assembleRelease builds both).
 set -euo pipefail
